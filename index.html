@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
 <title>Yakton Games</title>
 
 <style>
@@ -16,126 +17,162 @@
     box-sizing: border-box;
 }
 
-body {
-    background: #000;
-    color: white;
-    font-family: Arial, Helvetica, sans-serif;
+html, body {
     width: 100%;
+    height: 100%;
     height: 100dvh;
+    background: #000;
+    color: #fff;
     overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 .dashboard {
     width: 100%;
     height: 100%;
+    height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    text-align: center;
-    padding: 20px;
+    padding: 25px;
     position: relative;
+    text-align: center;
+}
+
+/* LOGO */
+
+.branding {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .logo {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: clamp(85px, 18vw, 190px);
+    font-size: clamp(100px, 19vw, 190px);
     font-weight: 900;
-    letter-spacing: -15px;
+    letter-spacing: -14px;
     line-height: 1;
 }
 
-.logo .y {
+.y {
     color: #fff;
 }
 
-.logo .g {
+.g {
     color: #ffd600;
 }
 
 .brand {
-    font-size: clamp(13px, 2vw, 21px);
+    font-size: clamp(12px, 2vw, 20px);
     font-weight: 700;
     letter-spacing: 8px;
+    color: #888;
     margin-top: 12px;
-    color: #999;
     padding-left: 8px;
 }
+
+/* TIME AND DATA */
 
 .info {
     margin-top: 35px;
 }
 
 .time {
-    font-size: clamp(45px, 10vw, 95px);
+    font-size: clamp(48px, 10vw, 100px);
     font-weight: 600;
-    letter-spacing: -3px;
+    letter-spacing: -4px;
     font-variant-numeric: tabular-nums;
 }
 
 .date {
-    font-size: clamp(13px, 2vw, 19px);
+    font-size: clamp(12px, 2vw, 18px);
     color: #777;
-    margin-top: 8px;
     letter-spacing: 2px;
+    margin-top: 8px;
 }
+
+/* WEATHER */
 
 .weather {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 13px;
-    margin-top: 30px;
-    color: #aaa;
-    font-size: 16px;
-}
-
-.temperature {
-    font-size: 29px;
-    color: white;
-    font-weight: 600;
+    margin-top: 28px;
+    color: #999;
+    font-size: 15px;
 }
 
 .weather-icon {
-    font-size: 29px;
+    font-size: 28px;
+}
+
+.temperature {
+    color: white;
+    font-size: 28px;
+    font-weight: 600;
 }
 
 .location {
-    color: #666;
-    font-size: 12px;
-    margin-top: 7px;
+    font-size: 11px;
+    color: #555;
+    margin-top: 8px;
+    letter-spacing: 2px;
 }
 
+/* FULLSCREEN BUTTON */
+
 .fullscreen {
-    position: absolute;
-    bottom: 25px;
-    right: 25px;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
     background: #171717;
     border: 1px solid #292929;
     color: #aaa;
-    padding: 11px 17px;
+    padding: 12px 17px;
     border-radius: 8px;
     font-size: 12px;
     cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
 }
 
-.fullscreen:hover {
-    background: #252525;
-    color: white;
+/* Only reveal with mouse or keyboard */
+
+@media (hover: hover) {
+    body:hover .fullscreen {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
 }
+
+.fullscreen:focus-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    outline: 2px solid #ffd600;
+}
+
+/* HIDE IN STANDALONE MODE */
+
+body.standalone .fullscreen {
+    display: none;
+}
+
+/* LANDSCAPE PHONE / DESKTOP */
 
 @media (orientation: landscape) {
     .dashboard {
         flex-direction: row;
         gap: 9vw;
-    }
-
-    .branding {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
     }
 
     .info {
@@ -147,16 +184,49 @@ body {
         justify-content: flex-start;
     }
 
-    .brand {
-        margin-top: 10px;
+    .branding {
+        align-items: center;
     }
 }
+
+/* PORTRAIT */
 
 @media (orientation: portrait) {
     .dashboard {
         flex-direction: column;
+        gap: 0;
+    }
+
+    .info {
+        margin-top: 35px;
     }
 }
+
+/* SMALL SCREENS */
+
+@media (max-height: 450px) {
+    .logo {
+        font-size: clamp(65px, 15vh, 115px);
+    }
+
+    .brand {
+        font-size: 11px;
+        margin-top: 5px;
+    }
+
+    .time {
+        font-size: clamp(40px, 12vh, 65px);
+    }
+
+    .info {
+        margin-top: 0;
+    }
+
+    .weather {
+        margin-top: 12px;
+    }
+}
+
 </style>
 </head>
 
@@ -168,6 +238,7 @@ body {
         <div class="logo">
             <span class="y">Y</span><span class="g">G</span>
         </div>
+
         <div class="brand">YAKTON GAMES</div>
     </section>
 
@@ -178,18 +249,18 @@ body {
         <div class="date" id="date">LOADING DATE</div>
 
         <div class="weather">
-            <span class="weather-icon" id="weatherIcon">--</span>
+            <span class="weather-icon" id="weatherIcon">🌤️</span>
             <span class="temperature" id="temperature">--°</span>
             <span id="description">Loading weather</span>
         </div>
 
         <div class="location" id="location">
-            Getting local weather...
+            LOCAL WEATHER
         </div>
 
     </section>
 
-    <button class="fullscreen" onclick="goFullscreen()">
+    <button class="fullscreen" id="fullscreen">
         ⛶ FULLSCREEN
     </button>
 
@@ -197,7 +268,7 @@ body {
 
 <script>
 
-// LIVE CLOCK
+// CLOCK
 
 function updateClock() {
     const now = new Date();
@@ -222,31 +293,41 @@ updateClock();
 setInterval(updateClock, 1000);
 
 
+// STANDALONE DETECTION
+
+function checkStandalone() {
+    if (
+        window.navigator.standalone ||
+        window.matchMedia("(display-mode: standalone)").matches
+    ) {
+        document.body.classList.add("standalone");
+    }
+}
+
+checkStandalone();
+
+
 // FULLSCREEN
 
-async function goFullscreen() {
+document.getElementById("fullscreen").addEventListener("click", async () => {
     try {
         if (!document.fullscreenElement) {
             await document.documentElement.requestFullscreen();
         } else {
             await document.exitFullscreen();
         }
-
-        if (screen.orientation?.lock) {
-            await screen.orientation.lock("landscape").catch(() => {});
-        }
     } catch (error) {
-        console.log("Fullscreen not supported on this device.");
+        console.log("Fullscreen unavailable on this browser.");
     }
-}
+});
 
 
-// WEATHER
+// WEATHER DESCRIPTIONS
 
 function weatherDescription(code) {
     const conditions = {
         0: ["Clear sky", "☀️"],
-        1: ["Mainly clear", "🌤️"],
+        1: ["Mostly clear", "🌤️"],
         2: ["Partly cloudy", "⛅"],
         3: ["Cloudy", "☁️"],
         45: ["Foggy", "🌫️"],
@@ -269,15 +350,22 @@ function weatherDescription(code) {
     return conditions[code] || ["Current conditions", "🌡️"];
 }
 
+
+// GET WEATHER
+
 async function getWeather(lat, lon) {
     try {
         const url =
             `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&temperature_unit=fahrenheit&timezone=auto`;
 
         const response = await fetch(url);
+
+        if (!response.ok) throw new Error("Weather unavailable");
+
         const data = await response.json();
 
         const current = data.current;
+
         const [description, icon] =
             weatherDescription(current.weather_code);
 
@@ -297,7 +385,12 @@ async function getWeather(lat, lon) {
     }
 }
 
-if ("geolocation" in navigator) {
+
+// LOCATION
+
+function loadWeather() {
+    if (!navigator.geolocation) return;
+
     navigator.geolocation.getCurrentPosition(
         position => {
             getWeather(
@@ -307,22 +400,20 @@ if ("geolocation" in navigator) {
         },
         () => {
             document.getElementById("location").textContent =
-                "Location permission required for weather";
+                "ENABLE LOCATION FOR WEATHER";
+        },
+        {
+            enableHighAccuracy: false,
+            timeout: 10000
         }
     );
 }
 
-// Refresh weather every 15 minutes
-setInterval(() => {
-    if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(
-            p => getWeather(
-                p.coords.latitude,
-                p.coords.longitude
-            )
-        );
-    }
-}, 900000);
+loadWeather();
+
+// Refresh every 15 minutes
+
+setInterval(loadWeather, 900000);
 
 </script>
 
