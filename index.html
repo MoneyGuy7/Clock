@@ -309,17 +309,6 @@ checkStandalone();
 
 // FULLSCREEN
 
-document.getElementById("fullscreen").addEventListener("click", async () => {
-    try {
-        if (!document.fullscreenElement) {
-            await document.documentElement.requestFullscreen();
-        } else {
-            await document.exitFullscreen();
-        }
-    } catch (error) {
-        console.log("Fullscreen unavailable on this browser.");
-    }
-});
 
 
 // WEATHER DESCRIPTIONS
